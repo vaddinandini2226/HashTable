@@ -2,11 +2,11 @@
  * Program: Hash Table Implementation using Linked List with Separate Chaining
  * Description:
  * This program implements a Hash Table using an array of linked lists (separate
- * chaining) to store and count the frequency of words in a paragraph. Each word
- * is hashed to a bucket using its hash code, duplicate words have their count
- * incremented, and the contents of each bucket are displayed.
+ * chaining). It stores the frequency of words in a paragraph, supports adding
+ * and removing words from the hash table, and displays the contents of each
+ * bucket after performing the operations.
  */
-package  datastructures;
+package datastructures;
 class MyMapNode {
 
     String key;
@@ -57,6 +57,31 @@ class MyHashTable {
         curr.next = new MyMapNode(key, 1);
     }
 
+    public void remove(String key) {
+
+        int index = getIndex(key);
+
+        MyMapNode curr = table[index];
+        MyMapNode prev = null;
+
+        while (curr != null) {
+
+            if (curr.key.equals(key)) {
+
+                if (prev == null) {
+                    table[index] = curr.next;
+                } else {
+                    prev.next = curr.next;
+                }
+
+                return;
+            }
+
+            prev = curr;
+            curr = curr.next;
+        }
+    }
+
     public void print() {
 
         for (int i = 0; i < SIZE; i++) {
@@ -97,6 +122,12 @@ public class HashTable {
             table.add(word);
         }
 
+        System.out.println("Before Removing:\n");
+        table.print();
+
+        table.remove("avoidable");
+
+        System.out.println("After Removing 'avoidable':\n");
         table.print();
     }
 }
